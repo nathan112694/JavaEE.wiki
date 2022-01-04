@@ -89,6 +89,8 @@ public void Test(){
     - byType： 根据类型自动匹配，但是如果同时有多个相同Type的Bean则会报错，如Class类有aClass1，aClass2，则会报错
     - byName: 根据set方法名字来匹配，如Class类的set方法为setClassNum()，那么在有aClass，aClass2的情况下会自动匹配aClass
     - constructor: 根据构造器去匹配，优先根据名字去匹配,如果没有匹配到那么再根据set方法名字匹配，最后才根据type匹配
+                   如果constructor中有多个参数，那么ioc容器中也必须提供相应个数的参数，否则一个参数都没办法注入：public Person(A a1, B b1)
+                   那么将A和B注入到Person中，必须要提供A和B的bean
     -->
     <bean class="cn.nathan.beans.User" id="user9" autowire="constructor"></bean>
     <bean class="cn.nathan.beans.Class" id="aClass1">
