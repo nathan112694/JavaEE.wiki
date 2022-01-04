@@ -8,7 +8,7 @@
 <!--设置bean的别名-->
 <alias name="user" alias="nathan"></alias>
 ```
-*测试在Test.java下新建测试类，“alt+enter”add "JUnit" to classpath 
+* 测试在Test.java下新建测试类，“alt+enter”add "JUnit" to classpath 
 ```
 @Test
 public void Test(){
@@ -27,7 +27,7 @@ public void Test(){
     System.out.println(bean);
 }
 ```
-*基于setter方法的依赖注入
+* 基于setter方法的依赖注入
 ```
 <!--依赖注入begin-->
 <!--基于setter方法的依赖注入-->
@@ -49,4 +49,37 @@ public void Test(){
 </bean>
 <!--依赖注入end-->
 ```
+* 基于setter方法引用外部bean的依赖注入
+```
+<bean class="cn.nathan.beans.User" id="user4">
+    <property name="id" value="300"></property>
+    <property name="userName" value="nathanGu2"></property>
+    <property name="user" value="nathan2"></property>
+    <property name="aClass" ref="aClass"></property>
+</bean>
 
+
+<bean class="cn.nathan.beans.Class" id="aClass">
+    <property name="classNum" value="Class_A"></property>
+</bean>
+```
+* 基于setter方法的内部bean依赖注入
+```
+<bean class="cn.nathan.beans.User" id="user5">
+    <property name="id" value="400"></property>
+    <property name="user" value="nathan3"></property>
+    <property name="userName" value="nathanGu3"></property>
+    <property name="aClass">
+        <bean class="cn.nathan.beans.Class">
+            <property name="classNum" value="Class_B"></property>
+        </bean>
+    </property>
+</bean>  
+
+<!--list注入：如果泛型是基本数据类型就是用value标签，如果是对象就是用bean标签-->
+```
+* 使用p命名空间来简化基于setter方法的依赖注入，同理使用c命名空间是基于constructor的
+```
+<bean class="cn.nathan.beans.User" id="user7" p:id="600" p:user="nathan5" p:userName="nathanGu5"></bean>
+<!--p命名空间不支持集合List-->
+```
