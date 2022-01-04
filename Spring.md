@@ -1,6 +1,6 @@
 * 首先创建一个maven项目 
 * 在pom.xml文件中注入依赖，在官网[Link](https://mvnrepository.com/)中搜索Spring Context，然后复制配置代码，在pom.xml文件中创建<dependencies></dependencies>,将刚刚复制的内容放在该标签中，然后在resources中创建spring config的xml文件，在创建<bean></bean>标签
-```
+```xml
 <bean class="#需要配置的class#" id="name">
     <description>用于描述bean是用来干什么的</description>
 </bean>
@@ -9,7 +9,7 @@
 <alias name="user" alias="nathan"></alias>
 ```
 * 测试在Test.java下新建测试类，“alt+enter”add "JUnit" to classpath 
-```
+```java
 @Test
 public void Test(){
     //ApplicationContext负责实例化、配置和组装Bean
@@ -28,7 +28,7 @@ public void Test(){
 }
 ```
 * 基于setter方法的依赖注入
-```
+```xml
 <!--依赖注入begin-->
 <!--基于setter方法的依赖注入-->
 <bean class="cn.nathan.beans.User" id="user2">
@@ -50,7 +50,7 @@ public void Test(){
 <!--依赖注入end-->
 ```
 * 基于setter方法引用外部bean的依赖注入
-```
+```xml
 <bean class="cn.nathan.beans.User" id="user4">
     <property name="id" value="300"></property>
     <property name="userName" value="nathanGu2"></property>
@@ -64,7 +64,7 @@ public void Test(){
 </bean>
 ```
 * 基于setter方法的内部bean依赖注入
-```
+```xml
 <bean class="cn.nathan.beans.User" id="user5">
     <property name="id" value="400"></property>
     <property name="user" value="nathan3"></property>
@@ -75,11 +75,33 @@ public void Test(){
         </bean>
     </property>
 </bean>  
-
 <!--list注入：如果泛型是基本数据类型就是用value标签，如果是对象就是用bean标签-->
 ```
+
 * 使用p命名空间来简化基于setter方法的依赖注入，同理使用c命名空间是基于constructor的
-```
+```xml
 <bean class="cn.nathan.beans.User" id="user7" p:id="600" p:user="nathan5" p:userName="nathanGu5"></bean>
 <!--p命名空间不支持集合List-->
+```
+* 自动注入
+```xml
+<!--自动注入
+    - byType： 根据类型自动匹配，但是如果同时有多个相同Type的Bean则会报错，如Class类有aClass1，aClass2，则会报错
+    - byName: 根据set方法名字来匹配，如Class类的set方法为setClassNum()，那么在有aClass，aClass2的情况下会自动匹配aClass
+    - constructor: 根据构造器去匹配，优先根据名字去匹配,如果没有匹配到那么再根据set方法名字匹配，最后才根据type匹配
+    -->
+    <bean class="cn.nathan.beans.User" id="user9" autowire="constructor"></bean>
+    <bean class="cn.nathan.beans.Class" id="aClass1">
+        <property name="classNum" value="Class_C"></property>
+    </bean>
+    <bean class="cn.nathan.beans.Class" id="aClass2">
+        <property name="classNum" value="Class_C"></property>
+    </bean>
+```
+```java
+//根据constructor注入，新加一个只带有待注入参数的有参构造函数
+public User(Class aClass1) {
+        this.aClass = aClass1;
+    }
+//那么bean就会根据constructor的名字去匹配，如果同时出现id为aClass1和aClass2的bean，那么会匹配到aClass1
 ```
